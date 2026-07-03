@@ -1,5 +1,29 @@
 import numpy as np
 
+def apply_inlet_bc(A, Q, c):
+    """
+    Characteristic-based inlet boundary condition.
+
+    Uses the nearest interior node to set the left boundary.
+    This is intended to reduce artificial wave reflection.
+    """
+    Wm = Q[1] - c * A[1]
+    A[0] = -Wm / (2.0 * c)
+    Q[0] = Wm / 2.0
+    return A, Q
+
+
+def apply_outlet_bc(A, Q, c):
+    """
+    Characteristic-based outlet boundary condition.
+
+    Uses the nearest interior node to set the right boundary.
+    This is intended to reduce artificial wave reflection.
+    """
+    Wp = Q[-2] + c * A[-2]
+    A[-1] = Wp / (2.0 * c)
+    Q[-1] = Wp / 2.0
+    return A, Q
 
 def run_lax_wendroff_test(
     *,
